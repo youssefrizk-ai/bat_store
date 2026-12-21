@@ -132,29 +132,47 @@ docs/screenshots/            put your screenshots here (see below)
 
 ## Screenshots
 
-Put the screenshots you take on the phone in **`docs/screenshots/`** and link
-them here. Suggested names:
+These three are real screenshots of this build, taken from the Chrome build
+(`flutter run -d chrome`) at phone size:
 
-```
-docs/screenshots/01-onboarding.png
-docs/screenshots/02-home.png
-docs/screenshots/03-details.png
-docs/screenshots/04-favourites.png
-docs/screenshots/05-cart-sheet.png
-docs/screenshots/06-dark-mode.png
-docs/screenshots/07-error-retry.png
-```
-
-Then add them to the README:
-
-```markdown
-| Onboarding | Home | Details |
+| Onboarding | Shop | Details |
 |---|---|---|
-| ![Onboarding](docs/screenshots/01-onboarding.png) | ![Home](docs/screenshots/02-home.png) | ![Details](docs/screenshots/03-details.png) |
+| ![Onboarding](docs/screenshots/01-onboarding.png) | ![Shop](docs/screenshots/02-home.png) | ![Details](docs/screenshots/03-details.png) |
+
+Still worth adding from your own phone or emulator (put them in
+`docs/screenshots/` and add them to the table):
+
+- `04-favourites.png` — the Saved tab with a few pieces
+- `05-cart-sheet.png` — the cart sheet with a few pieces and the total
+- `06-dark-mode.png` — the same grid in dark mode
+- `07-error-retry.png` — the error state with the retry button (turn off the
+  network to get it)
+
+## The cart
+
+Tapping **Add to cart** on the details screen calls `cartProvider.add(product)`.
+The app bar bag icon shows the live count (`cartCountProvider`) and opens
+`CartSheet`, a `showModalBottomSheet` with every line, a delete button and the
+total. Each change is written to shared_preferences immediately, so closing and
+reopening the app keeps the cart.
+
+## A note on size
+
+DummyJSON has no `size` field on its products. The size chips on the details
+screen (S / M / L / XL) are a local choice in the app: the tapped size is shown
+next to the price. Everything else on that screen (brand, price, discount,
+rating, stock, description, images) comes from the API.
+
+## Running it in Chrome (no Android setup needed)
+
+The `web/` folder is included, so if the Android toolchain is not ready yet:
+
+```bash
+flutter run -d chrome
 ```
 
-Take them with the app running on a phone or emulator (`flutter run`), using the
-device screenshot button, then copy the files into `docs/screenshots/`.
+Everything works the same; the cart and favourites are stored in the browser's
+local storage instead of the phone.
 
 ## Run it
 
