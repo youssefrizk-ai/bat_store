@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/product.dart';
-import '../providers/favourites_provider.dart';
+import '../providers/favorites_provider.dart';
 
 /// Round heart button that saves or removes one product.
-class FavouriteButton extends ConsumerWidget {
-  const FavouriteButton({
+class FavoriteButton extends ConsumerWidget {
+  const FavoriteButton({
     super.key,
     required this.product,
     this.size = 40,
@@ -19,7 +19,7 @@ class FavouriteButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ThemeData theme = Theme.of(context);
     final bool isFavourite = ref.watch(
-      favouritesProvider.select(
+      favoritesProvider.select(
         (List<Product> items) =>
             items.any((Product item) => item.id == product.id),
       ),
@@ -30,7 +30,7 @@ class FavouriteButton extends ConsumerWidget {
       shape: const CircleBorder(),
       child: InkWell(
         customBorder: const CircleBorder(),
-        onTap: () => ref.read(favouritesProvider.notifier).toggle(product),
+        onTap: () => ref.read(favoritesProvider.notifier).toggle(product),
         child: SizedBox(
           width: size,
           height: size,

@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/product.dart';
 import '../services/storage_service.dart';
-import 'settings_provider.dart';
+import 'prefs_provider.dart';
 
 /// The list of favourite products, kept in shared_preferences as JSON.
-class FavouritesNotifier extends Notifier<List<Product>> {
+class FavoritesNotifier extends Notifier<List<Product>> {
   @override
   List<Product> build() {
     final StorageService storage = ref.watch(storageServiceProvider);
@@ -33,5 +33,5 @@ class FavouritesNotifier extends Notifier<List<Product>> {
   }
 }
 
-final NotifierProvider<FavouritesNotifier, List<Product>> favouritesProvider =
-    NotifierProvider<FavouritesNotifier, List<Product>>(FavouritesNotifier.new);
+final NotifierProvider<FavoritesNotifier, List<Product>> favoritesProvider =
+    NotifierProvider<FavoritesNotifier, List<Product>>(FavoritesNotifier.new);

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app.dart';
-import 'providers/settings_provider.dart';
+import 'providers/prefs_provider.dart';
 import 'services/storage_service.dart';
 
 Future<void> main() async {

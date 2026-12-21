@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-import '../core/app_theme.dart';
+import '../theme/app_theme.dart';
 
 /// Network image with a local asset placeholder while loading and on error.
-class AppNetworkImage extends StatelessWidget {
-  const AppNetworkImage({
+class PosterImage extends StatelessWidget {
+  const PosterImage({
     super.key,
     required this.url,
     this.fit = BoxFit.cover,

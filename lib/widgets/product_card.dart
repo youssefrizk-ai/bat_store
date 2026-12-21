@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 
-import '../core/app_theme.dart';
+import '../theme/app_theme.dart';
 import '../models/product.dart';
-import 'app_network_image.dart';
-import 'favourite_button.dart';
+import 'poster_image.dart';
+import 'favorite_button.dart';
 import 'product_price.dart';
 
 /// One cell of the favourites grid.
-class ProductGridCard extends StatelessWidget {
-  const ProductGridCard({
+class ProductCard extends StatelessWidget {
+  const ProductCard({
     super.key,
     required this.product,
     required this.onTap,
@@ -32,11 +32,11 @@ class ProductGridCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: <Widget>[
-                  AppNetworkImage(url: product.thumbnail),
+                  PosterImage(url: product.thumbnail),
                   Positioned(
                     top: 6,
                     right: 6,
-                    child: FavouriteButton(product: product, size: 34),
+                    child: FavoriteButton(product: product, size: 34),
                   ),
                 ],
               ),

@@ -2,13 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/app_router.dart';
-import '../core/clothing_categories.dart';
+import '../router/app_router.dart';
+import '../core/constants.dart';
 import '../models/product.dart';
 import '../providers/products_provider.dart';
-import '../services/product_service.dart';
-import 'product_grid_card.dart';
-import 'status_view.dart';
+import '../services/api_exception.dart';
+import 'product_card.dart';
+import 'empty_view.dart';
+import 'error_view.dart';
+import 'loading_view.dart';
 
 /// The shop: category chips on top, then the paginated grid of clothes.
 class ProductsTab extends ConsumerStatefulWidget {
@@ -107,7 +109,7 @@ class _ProductsTabState extends ConsumerState<ProductsTab> {
                 itemCount: data.products.length,
                 itemBuilder: (BuildContext context, int index) {
                   final Product product = data.products[index];
-                  return ProductGridCard(
+                  return ProductCard(
                     product: product,
                     onTap: () => _openDetails(product),
                   );

@@ -2,24 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/app_router.dart';
-import '../core/app_theme.dart';
+import '../router/app_router.dart';
+import '../theme/app_theme.dart';
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
 import '../providers/products_provider.dart';
-import '../services/product_service.dart';
-import '../widgets/app_network_image.dart';
-import '../widgets/favourite_button.dart';
+import '../services/api_exception.dart';
+import '../widgets/poster_image.dart';
+import '../widgets/favorite_button.dart';
 import '../widgets/product_price.dart';
-import '../widgets/status_view.dart';
+import '../widgets/error_view.dart';
+import '../widgets/loading_view.dart';
 
 /// Screen 3: the details of one product.
 ///
 /// Normally the [Product] is passed in through go_router's `extra`, so the
 /// screen never has to call the API again. When the route is opened by a link
 /// the product is fetched by id instead.
-class ProductDetailsScreen extends ConsumerWidget {
-  const ProductDetailsScreen({
+class DetailsScreen extends ConsumerWidget {
+  const DetailsScreen({
     super.key,
     required this.productId,
     this.product,
@@ -186,7 +187,7 @@ class _Gallery extends StatelessWidget {
               itemBuilder: (BuildContext context, int index) {
                 return SizedBox(
                   width: width,
-                  child: AppNetworkImage(url: images[index], fit: BoxFit.contain),
+                  child: PosterImage(url: images[index], fit: BoxFit.contain),
                 );
               },
             ),
@@ -209,7 +210,7 @@ class _Gallery extends StatelessWidget {
           Positioned(
             top: 12,
             right: 12,
-            child: FavouriteButton(product: product, size: 44),
+            child: FavoriteButton(product: product, size: 44),
           ),
         ],
       ),

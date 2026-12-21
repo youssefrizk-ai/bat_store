@@ -2,19 +2,19 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-import '../core/app_router.dart';
+import '../router/app_router.dart';
 import '../models/product.dart';
-import '../providers/favourites_provider.dart';
-import 'product_grid_card.dart';
-import 'status_view.dart';
+import '../providers/favorites_provider.dart';
+import '../widgets/product_card.dart';
+import '../widgets/empty_view.dart';
 
 /// The favourites grid. Reads the list straight from shared_preferences.
-class FavouritesTab extends ConsumerWidget {
-  const FavouritesTab({super.key});
+class FavoritesScreen extends ConsumerWidget {
+  const FavoritesScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final List<Product> favourites = ref.watch(favouritesProvider);
+    final List<Product> favourites = ref.watch(favoritesProvider);
 
     if (favourites.isEmpty) {
       return EmptyView(
@@ -39,7 +39,7 @@ class FavouritesTab extends ConsumerWidget {
       itemCount: favourites.length,
       itemBuilder: (BuildContext context, int index) {
         final Product product = favourites[index];
-        return ProductGridCard(
+        return ProductCard(
           product: product,
           onTap: () =>
               context.push(AppRoutes.productDetails(product.id), extra: product),

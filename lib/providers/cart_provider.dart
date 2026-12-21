@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../models/cart_item.dart';
 import '../models/product.dart';
 import '../services/storage_service.dart';
-import 'settings_provider.dart';
+import 'prefs_provider.dart';
 
 /// The cart, kept in shared_preferences so it survives a restart.
 class CartNotifier extends Notifier<List<CartItem>> {

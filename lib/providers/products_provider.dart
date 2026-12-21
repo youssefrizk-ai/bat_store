@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../core/clothing_categories.dart';
+import '../core/constants.dart';
 import '../models/product.dart';
 import '../models/products_page.dart';
+import '../services/api_exception.dart';
 import '../services/product_service.dart';
 
 final Provider<ProductService> productServiceProvider =

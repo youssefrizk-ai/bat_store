@@ -1,21 +1,9 @@
 import 'package:dio/dio.dart';
 
+import '../core/constants.dart';
 import '../models/product.dart';
 import '../models/products_page.dart';
-
-/// Why a request failed, so the UI can show the right message.
-enum ApiErrorType { noConnection, timeout, server, unknown }
-
-/// A readable error that widgets can show without knowing about dio.
-class ApiException implements Exception {
-  const ApiException(this.type, this.message);
-
-  final ApiErrorType type;
-  final String message;
-
-  @override
-  String toString() => message;
-}
+import 'api_exception.dart';
 
 /// Every network call of the app lives here. Widgets never call dio.
 class ProductService {
@@ -23,16 +11,13 @@ class ProductService {
       : _dio = dio ??
             Dio(
               BaseOptions(
-                baseUrl: 'https://dummyjson.com',
+                baseUrl: AppConstants.apiBaseUrl,
                 connectTimeout: const Duration(seconds: 10),
                 receiveTimeout: const Duration(seconds: 10),
               ),
             );
 
   final Dio _dio;
-
-  /// How many products one page holds.
-  static const int pageSize = 4;
 
   /// Loads one page of a clothing category, e.g. `/products/category/tops`.
   Future<ProductsPage> fetchProducts({
@@ -44,7 +29,7 @@ class ProductService {
           await _dio.get<Map<String, dynamic>>(
         '/products/category/$category',
         queryParameters: <String, dynamic>{
-          'limit': pageSize,
+          'limit': AppConstants.pageSize,
           'skip': skip,
         },
       );

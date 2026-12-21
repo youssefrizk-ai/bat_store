@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../models/cart_item.dart';
 import '../providers/cart_provider.dart';
-import 'app_network_image.dart';
+import 'poster_image.dart';
 
 /// The cart, shown as a modal bottom sheet instead of a whole screen.
 class CartSheet extends ConsumerWidget {
@@ -95,7 +95,7 @@ class _CartRow extends ConsumerWidget {
             child: SizedBox(
               width: 56,
               height: 56,
-              child: AppNetworkImage(url: item.product.thumbnail),
+              child: PosterImage(url: item.product.thumbnail),
             ),
           ),
           const SizedBox(width: 12),
