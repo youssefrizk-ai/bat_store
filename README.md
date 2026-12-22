@@ -207,17 +207,17 @@ The release APK built from this exact code is in
 signed with the debug key, which is what `flutter build apk --release` does
 without a keystore, so it installs by sideloading (allow "install unknown apps").
 
-## Publish it
+## Repository and release
+
+The project lives at https://github.com/youssefrizk-ai/bat_store, and the APK is
+attached to the v1.0.0 release:
+https://github.com/youssefrizk-ai/bat_store/releases/tag/v1.0.0
+
+To run it from a clone:
 
 ```bash
-git init
-git add .
-git commit -m "Flutter final project: product catalogue"
-git branch -M main
-git remote add origin https://github.com/<your-username>/shop_catalog.git
-git push -u origin main
+git clone https://github.com/youssefrizk-ai/bat_store.git
+cd bat_store
+flutter pub get
+flutter run
 ```
-
-Then create a release on GitHub, attach the APK from
-`build/app/outputs/flutter-apk/app-release.apk`, and paste the release link in
-the submission.
