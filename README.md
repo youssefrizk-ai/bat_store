@@ -1,10 +1,15 @@
-# Shop Catalog — Flutter Final Project
+# Bat Store — Flutter Final Project
 
-A small e-commerce product catalogue that talks to the real
-[DummyJSON](https://dummyjson.com/products) API. The user fills in a short form
-on the onboarding screen, browses a paginated, searchable list of products, opens
-a product to see its details, and saves favourites that are still there after the
-app is closed and reopened.
+Bat Store is a small online clothes shop built with Flutter. It talks to the real
+[DummyJSON](https://dummyjson.com/products) API using its clothing categories
+(`mens-shirts`, `mens-shoes`, `womens-dresses`, `womens-shoes`, `tops`,
+`womens-bags`), so everything on screen is clothing.
+
+The user fills in a short form on the login screen, browses one clothing section
+at a time as a grid that loads more as it scrolls, opens a piece to see its
+images, size chips, brand, price, rating and description, adds it to the cart,
+and finds the cart still there after the app is closed and reopened. Favourites
+are saved the same way, and the light / dark choice is remembered too.
 
 Built with Flutter, Riverpod, go_router, dio and shared_preferences.
 
@@ -12,13 +17,14 @@ Built with Flutter, Riverpod, go_router, dio and shared_preferences.
 
 | # | Screen | File | What it does |
 |---|--------|------|--------------|
-| 1 | Onboarding | `lib/screens/login_screen.dart` | Name + email form with validation. The route guard keeps every other screen closed until it is submitted. |
-| 2 | Home | `lib/screens/home_screen.dart` | Two tabs: the product list (search, pagination, loading / error / empty states) and the favourites grid. Theme toggle in the app bar. |
-| 3 | Product details | `lib/screens/details_screen.dart` | Opened with go_router and receives the whole `Product` object as `extra`. Shows images, price, rating, stock and description, plus a save button. |
+| 1 | Login | `lib/screens/login_screen.dart` | Name + email form with validation. The route guard keeps every other screen closed until it is submitted. |
+| 2 | Home | `lib/screens/home_screen.dart` | Two tabs: the shop (category chips, paginated grid, loading / error / empty states) and the saved pieces. Cart button with a live count and the theme toggle in the app bar. |
+| 3 | Product details | `lib/screens/details_screen.dart` | Opened with go_router and receives the whole `Product` object as `extra`. Shows images, size chips, brand, price, rating, stock and description, plus an **Add to cart** button. |
+| — | Cart sheet | `lib/widgets/cart_sheet.dart` | A modal bottom sheet, not a screen: the added pieces, a delete button for each and the total. |
 
-Flow: `/onboarding` → `/home` → `/home/product/:id`. The cart opens as a sheet
-from the app bar and the favourites live in the second tab of the home screen, so
-there is no fourth screen to maintain.
+Flow: `/login` → `/home` → `/home/product/:id`. The cart opens as a sheet from
+the app bar and the saved pieces live in the second tab, so there is no fourth
+screen to maintain.
 
 ## Packages used
 
@@ -27,7 +33,7 @@ there is no fourth screen to maintain.
 | `flutter_riverpod` | ^2.6.1 | State management (required by the course). |
 | `go_router` | ^14.6.2 | Declarative navigation, nested routes and the `redirect` route guard. |
 | `dio` | ^5.7.0 | HTTP client for the DummyJSON API. |
-| `shared_preferences` | ^2.3.3 | Persists onboarding, theme choice and favourites on the device. |
+| `shared_preferences` | ^2.3.3 | Persists the cart, the login, the theme choice and the saved pieces on the device. |
 | `flutter_lints` | ^5.0.0 | The lint set used by `flutter analyze`. |
 
 No other runtime packages are used.
