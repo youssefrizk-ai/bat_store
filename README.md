@@ -194,6 +194,13 @@ flutter run
 `flutter analyze` should report no errors. `flutter build apk --release` needs
 the Android SDK installed (`flutter doctor` must show a green Android toolchain).
 
+## The built APK
+
+The release APK built from this exact code is in
+`release/bat_store-arm64-v8a-release.apk` (18.3 MB, arm64, minSdk 24). It is
+signed with the debug key, which is what `flutter build apk --release` does
+without a keystore, so it installs by sideloading (allow "install unknown apps").
+
 ## Publish it
 
 ```bash
